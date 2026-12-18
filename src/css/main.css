@@ -8,12 +8,12 @@
   default: true;
   prefersdark: false;
   color-scheme: light;
-  --color-base-100: #ffffff;
-  --color-base-200: #f0f3f1;
-  --color-base-300: #d3dad6;
-  --color-base-content: #14201a;
-  --color-primary: #1e6b4a;
-  --color-primary-content: #ffffff;
+  --color-base-100: #F9F7F3;
+  --color-base-200: #F1EDE4;
+  --color-base-300: #9094A2;
+  --color-base-content: #061E22;
+  --color-primary: #16697A;
+  --color-primary-content: #F9F7F3;
   --radius-field: 0.5rem;
   --radius-box: 1rem;
   --depth: 0;
@@ -21,9 +21,9 @@
 }
 
 @theme {
-  --color-muted: #4f5c55;
-  --color-accent-soft: #e6efeb;
-  --color-accent-hover: #19583d;
+  --color-muted: #0E444E;
+  --color-accent-soft: #0E444E;
+  --color-accent-hover: #0E444E;
 
   --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
 
