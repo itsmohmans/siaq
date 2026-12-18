@@ -1,0 +1,16 @@
+{
+  "name": "siaq",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tailwindcss -i src/css/main.css -o _site/css/main.css --watch & eleventy --serve",
+    "build": "eleventy && tailwindcss -i src/css/main.css -o _site/css/main.css --minify"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@tailwindcss/cli": "^4.3.5",
+    "daisyui": "^5.8.3",
+    "tailwindcss": "^4.3.5"
+  }
+}

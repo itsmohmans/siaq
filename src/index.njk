@@ -1,0 +1,87 @@
+---
+layout: base.njk
+---
+
+{% set link = "inline-flex min-h-11 items-center text-small text-muted underline hover:text-primary" %}
+{% set button = "btn btn-primary h-control w-full px-8 text-body hover:[--btn-bg:var(--color-accent-hover)] md:w-auto" %}
+<header class="topbar sticky top-0 z-10 bg-base-100">
+  <div class="wrapper pt-8">
+    <div class="flex items-center justify-between border-b border-base-300 pb-4">
+      <a class="text-h3 text-muted" href="#">{{ ar.logo }}</a>
+      <a class="{{ link }}" href="#join">{{ ar.topbar.join }}</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section
+    id="hero"
+    class="wrapper grid justify-items-center gap-x-gutter gap-y-6 pt-12 pb-section text-center md:grid-cols-12">
+    <div class="flex h-[1.4em] w-[3em] items-center justify-center text-logo md:col-span-full">{{ ar.logo }}</div>
+    <h1 class="text-h1 md:col-span-10 md:col-start-2">{{ ar.hero.title }}</h1>
+    <p class="text-lead text-balance text-muted md:col-span-6 md:col-start-4">{{ ar.hero.intro }}</p>
+    <div class="grid aspect-video w-full place-items-center rounded-box border border-dashed border-base-300 bg-base-200
+      text-small text-muted md:col-span-4 md:col-start-5">{{ ar.hero.illustration }}</div>
+    <div class="w-full pt-2 md:col-span-full">
+      <a class="{{ button }}" href="{{ site.signal }}" target="_blank" rel="noopener noreferrer">{{ ar.hero.cta }}</a>
+    </div>
+  </section>
+  <div class="wrapper">
+    <hr class="border-base-300"></div>
+    <section class="wrapper grid gap-x-gutter gap-y-block py-section md:grid-cols-12">
+      <h2 class="text-h2 md:col-span-7">{{ ar.problem.title }}</h2>
+      {% for row in ar.problem.rows %}
+        <div class="col-span-full grid gap-y-6 md:grid-cols-subgrid md:items-center">
+          <p class="text-statement {{ 'md:col-span-6 md:col-start-7 md:row-start-1' if loop.first else 'md:col-span-6 md:col-start-1'
+            }}">{{ row.statement }}</p>
+          <div class="grid aspect-4/3 place-items-center rounded-box border border-dashed border-base-300 bg-base-200 text-small
+            text-muted {{ 'md:col-span-5 md:col-start-1 md:row-start-1' if loop.first else 'md:col-span-5 md:col-start-8' }}">{{ row.illustration }}</div>
+        </div>
+      {% endfor %}
+    </section>
+    <section class="wrapper grid gap-x-gutter gap-y-block pb-section md:grid-cols-12">
+      <h2 class="text-h2 md:col-span-7">{{ ar.tracks.title }}</h2>
+      <div class="relative col-span-full grid md:grid-cols-subgrid">
+        {% for track in ar.tracks.items %}
+          {% if not loop.first %}
+            <span
+              aria-hidden="true"
+              class="relative z-1 my-[calc((var(--spacing-gutter)-3rem)/2)] grid size-12 place-items-center justify-self-center
+                rounded-full bg-base-100 text-[1.75rem] leading-none font-medium text-primary md:absolute md:inset-0 md:m-auto">
+            +</span>
+          {% endif %}
+          <div class="flex flex-col gap-2 rounded-box bg-accent-soft p-card md:col-span-6">
+            <h3 class="text-h3">{{ track.title }}</h3>
+            {% if track.list %}
+              <ul class="list-disc ps-6">
+                {% for item in track.list %}
+                  <li>{{ item }}</li>
+                {% endfor %}
+              </ul>
+            {% else %}
+              <p>{{ track.body }}</p>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+    </section>
+    <section id="join" class="bg-base-200">
+      <div class="wrapper grid gap-x-gutter gap-y-6 py-section md:grid-cols-12">
+        <h2 class="text-h2 md:col-span-7">{{ ar.join.title }}</h2>
+        <p class="text-lead md:col-span-8">{{ ar.join.body }}</p>
+        <div class="pt-6 text-center md:col-span-full">
+          <a class="{{ button }}" href="{{ site.signal }}" target="_blank" rel="noopener noreferrer">{{ ar.join.cta }}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="bg-base-200">
+    <div class="wrapper pb-8">
+      <div class="flex flex-col items-start border-t border-base-300 pt-4 md:flex-row md:items-center md:justify-between">
+        <p class="text-small text-muted">{{ ar.footer.origin }}</p>
+        <div class="flex gap-8">
+          <a class="{{ link }}" href="mailto:{{ site.email }}">{{ ar.footer.email }}</a>
+          <a class="{{ link }}" target="_blank" rel="noopener noreferrer" href="{{ site.signal }}">{{ ar.footer.signal }}</a>
+        </div>
+      </div>
+    </div>
+  </footer>

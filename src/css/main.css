@@ -1,0 +1,161 @@
+@import "tailwindcss" source("..");
+@plugin "daisyui" {
+  themes: false;
+}
+
+@plugin "daisyui/theme" {
+  name: "siaq";
+  default: true;
+  prefersdark: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #f0f3f1;
+  --color-base-300: #d3dad6;
+  --color-base-content: #14201a;
+  --color-primary: #1e6b4a;
+  --color-primary-content: #ffffff;
+  --radius-field: 0.5rem;
+  --radius-box: 1rem;
+  --depth: 0;
+  --noise: 0;
+}
+
+@theme {
+  --color-muted: #4f5c55;
+  --color-accent-soft: #e6efeb;
+  --color-accent-hover: #19583d;
+
+  --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
+
+  --text-logo: clamp(3rem, 5.625vw, 4.5rem);
+  --text-logo--line-height: 1.4;
+  --text-logo--font-weight: 700;
+  --text-h1: clamp(1.75rem, 3.75vw, 3rem);
+  --text-h1--line-height: 1.4;
+  --text-h1--font-weight: 600;
+  --text-h2: clamp(1.625rem, 3.125vw, 2.5rem);
+  --text-h2--line-height: 1.4;
+  --text-h2--font-weight: 600;
+  --text-h3: 1.375rem;
+  --text-h3--line-height: 1.4;
+  --text-h3--font-weight: 600;
+  --text-statement: clamp(1.25rem, 2.2vw, 1.75rem);
+  --text-statement--line-height: 1.6;
+  --text-statement--font-weight: 500;
+  --text-lead: clamp(1.125rem, 1.75vw, 1.375rem);
+  --text-lead--line-height: 1.8;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.8;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.8;
+
+  --spacing-section: clamp(4rem, 10vw, 8rem);
+  --spacing-block: clamp(2rem, 5vw, 4rem);
+  --spacing-card: clamp(1.5rem, 2.5vw, 2rem);
+  --spacing-gutter: clamp(1rem, 1.875vw, 1.5rem);
+  --spacing-page: clamp(1.5rem, 6.25vw, 5rem);
+  --spacing-control: 3.5rem;
+  --container-content: 70rem;
+
+  --breakpoint-*: initial;
+  --breakpoint-md: 50rem;
+}
+
+@utility wrapper {
+  box-sizing: content-box;
+  max-width: var(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--spacing-page);
+}
+
+@layer base {
+  body {
+    @apply bg-base-100 text-body text-base-content;
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+ html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--spacing-control);
+}
+
+/* fallback for sticky header if js is disabled */
+.js .topbar {
+  position: fixed;
+  inset-inline: 0;
+  translate: 0 -100%;
+  visibility: hidden;
+  transition: translate 0.2s, visibility 0.2s;
+}
+.js .topbar.is-shown {
+  translate: 0;
+  visibility: visible;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .topbar {
+    transition: none;
+  }
+}
+
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-sans-arabic-arabic-500-normal.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-sans-arabic-arabic-700-normal.woff2) format("woff2");
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 400;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-sans-arabic-latin-400-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 500;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-sans-arabic-latin-500-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 600;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-sans-arabic-latin-600-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "IBM Plex Sans Arabic";
+  font-weight: 700;
+  font-display: swap;
+  src: url(../fonts/ibm-plex-sans-arabic-latin-700-normal.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
