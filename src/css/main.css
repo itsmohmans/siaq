@@ -110,6 +110,15 @@
   justify-items: start;
   text-align: start;
 }
+.is-broken a.btn {
+  --btn-bg: transparent;
+  --btn-fg: var(--color-muted);
+  --btn-border: var(--color-muted);
+  border-width: 1px;
+  &:hover {
+    --btn-bg: color-mix(in oklab, var(--color-muted) 10%, transparent);
+  }
+}
 
 @font-face {
   font-family: "IBM Plex Sans Arabic";
