@@ -47,8 +47,27 @@ layout: base.njk
         <div class="col-span-full grid gap-y-6 md:grid-cols-subgrid md:items-center">
           <p class="text-statement {{ 'md:col-span-6 md:col-start-7 md:row-start-1' if loop.first else 'md:col-span-6 md:col-start-1'
             }}">{{ row.statement }}</p>
-          <div data-fix class="grid aspect-4/3 place-items-center rounded-box border border-dashed border-base-300 bg-base-200 text-small
-            text-muted {{ 'md:col-span-5 md:col-start-1 md:row-start-1' if loop.first else 'md:col-span-5 md:col-start-8' }}">{{ row.illustration }}</div>
+          {% set kind = "problem" if loop.first else "fix" %}
+          <div
+            data-fix
+            data-carousel
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="{{ row.carousel.label }}"
+            class="{{ 'md:col-span-5 md:col-start-1 md:row-start-1' if loop.first else 'md:col-span-5 md:col-start-8' }}">
+            <div class="mb-3 text-small text-muted" data-caption>{{ row.carousel.name }} 1: {{ row.carousel.images[0].title }}</div>
+            <div class="carousel aspect-4/3 w-full rounded-box bg-base-200">
+              {% for image in row.carousel.images %}
+                <img class="carousel-item w-full" src="img/{{ kind }}-{{ loop.index }}.png" alt="{{ image.alt }}" data-caption="{{ row.carousel.name }} {{ loop.index }}: {{ image.title }}" width="1600" height="1200" loading="lazy">
+              {% endfor %}
+            </div>
+            <div class="mt-3 flex justify-center gap-2">
+              {% for image in row.carousel.images %}
+                <button type="button" class="btn btn-xs aria-[current=true]:btn-primary" data-slide aria-label="{{ ar.carousel.slide | replace('{n}', loop.index) }}">{{ loop.index }}</button>
+              {% endfor %}
+              <button type="button" class="btn btn-xs btn-ghost font-normal" data-pause>{{ ar.carousel.pause }}</button>
+            </div>
+          </div>
         </div>
       {% endfor %}
     </section>

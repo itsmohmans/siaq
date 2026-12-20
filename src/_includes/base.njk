@@ -185,8 +185,9 @@
       const el = isBroken() && e.target.closest(".unit, [data-section]");
       if (!el || el.classList.contains("repaired")) return;
       e.preventDefault();
+      e.stopPropagation();
       repair(el).then(() => (el === current ? showTips() : flash(el)));
-    });
+    }, true);
 
     if (touch && isBroken()) {
       hint.hidden = false;
@@ -226,6 +227,50 @@
       }, { passive: true });
     }
     document.fonts.ready.then(moveLogo);
+
+    const carouselText = {{ ar.carousel | dump | safe }};
+    // Carousels loop every 5 seconds, pause while hovered or focused, and only play on request with reduced motion
+    for (const box of document.querySelectorAll("[data-carousel]")) {
+      const track = box.querySelector(".carousel");
+      const slides = [...track.children];
+      const dots = [...box.querySelectorAll("[data-slide]")];
+      const toggle = box.querySelector("[data-pause]");
+      const caption = box.querySelector("[data-caption]");
+      let index = 0, playing = !still, held = false, settle;
+
+      const show = (i) => {
+        index = (i + slides.length) % slides.length;
+        const left = slides[index].getBoundingClientRect().left - track.getBoundingClientRect().left;
+        track.scrollBy({ left, behavior: still ? "instant" : "smooth" });
+        mark();
+      };
+      const mark = () => {
+        dots.forEach((dot, n) => dot.setAttribute("aria-current", n === index));
+        caption.textContent = slides[index].dataset.caption;
+      };
+      const setPlaying = (on) => {
+        playing = on;
+        toggle.textContent = on ? carouselText.pause : carouselText.play;
+      };
+
+      dots.forEach((dot, n) => dot.addEventListener("click", () => show(n)));
+      toggle.addEventListener("click", () => setPlaying(!playing));
+      track.addEventListener("scroll", () => {
+        clearTimeout(settle);
+        settle = setTimeout(() => {
+          index = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
+          mark();
+        }, 100);
+      }, { passive: true });
+      for (const [type, value] of [["pointerenter", true], ["pointerleave", false], ["focusin", true], ["focusout", false]]) {
+        box.addEventListener(type, () => (held = value));
+      }
+      setInterval(() => {
+        if (playing && !held && !document.hidden) show(index + 1);
+      }, 5000);
+      setPlaying(playing);
+      mark();
+    }
   </script>
 </body>
 </html>
