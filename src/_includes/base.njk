@@ -152,9 +152,35 @@
     toggle.checked = !isBroken();
     toggle.addEventListener("change", () => setFixed(toggle.checked));
 
-    new IntersectionObserver(([hero]) => {
-      document.querySelector(".topbar").classList.toggle("past-hero", !hero.isIntersecting);
-    }).observe(document.getElementById("hero"));
+    // The hero wordmark slides and shrinks onto the header logo as the page scrolls, then hands over to it.
+    const bar = document.querySelector(".topbar");
+    const heroLogo = document.getElementById("hero-logo");
+    const barLogo = bar.querySelector(".topbar-logo");
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let dx = 0, scale = 1, queued = false;
+
+    function moveLogo() {
+      queued = false;
+      const from = heroLogo.getBoundingClientRect();
+      const to = barLogo.getBoundingClientRect();
+      const x = from.left + from.width / 2 - dx;
+      const y = from.top + from.height / 2;
+      const p = Math.min(Math.max(scrollY / (y + scrollY - to.top - to.height / 2), 0), 1);
+      bar.classList.toggle("past-hero", p === 1);
+      heroLogo.style.visibility = p === 1 ? "hidden" : "";
+      if (still) return;
+      dx = (to.left + to.width / 2 - x) * p;
+      scale = 1 + (to.height / (from.height / scale) - 1) * p;
+      heroLogo.style.transform = `translateX(${dx}px) scale(${scale})`;
+    }
+
+    for (const type of ["scroll", "resize"]) {
+      addEventListener(type, () => {
+        if (!queued) requestAnimationFrame(moveLogo);
+        queued = true;
+      }, { passive: true });
+    }
+    document.fonts.ready.then(moveLogo);
   </script>
 </body>
 </html>

@@ -24,12 +24,12 @@ layout: base.njk
     id="hero"
     data-section
     class="wrapper grid justify-items-center gap-x-gutter gap-y-6 pt-12 pb-section text-center md:grid-cols-12">
-    <div data-fix class="flex h-[1.4em] w-[3em] items-center justify-center text-logo md:col-span-full">{{ ar.logo }}</div>
+    <div id="hero-logo" data-fix class="relative z-20 flex h-[1.4em] w-[3em] items-center justify-center text-logo md:col-span-full">{{ ar.logo }}</div>
     <h1 class="text-h1 md:col-span-10 md:col-start-2">{{ ar.hero.title }}</h1>
     <p class="text-lead text-balance text-muted md:col-span-6 md:col-start-4">{{ ar.hero.intro }}</p>
     <div class="relative w-full pt-2 text-center md:col-span-full">
       <a id="hero-join" class="{{ button }}" href="{{ site.signal }}" target="_blank" rel="noopener noreferrer">{{ ar.hero.cta }}</a>
-      <p id="handoff" class="invisible absolute inset-x-0 top-full mt-3 text-small text-muted in-[.is-fixed]:visible">{{ ar.demo.handoff }}</p>
+      {# <p id="handoff" class="invisible absolute inset-x-0 top-full mt-3 text-small text-muted in-[.is-fixed]:visible">{{ ar.demo.handoff }}</p> #}
     </div>
   </section>
   <div class="wrapper">
