@@ -212,6 +212,7 @@
       const p = Math.min(Math.max(scrollY / (y + scrollY - to.top - to.height / 2), 0), 1);
       bar.classList.toggle("past-hero", p === 1);
       heroLogo.style.visibility = p === 1 ? "hidden" : "";
+      heroLogo.style.zIndex = p > 0 ? 20 : "";
       if (still) return;
       dx = (to.left + to.width / 2 - x) * p;
       scale = 1 + (to.height / (from.height / scale) - 1) * p;
