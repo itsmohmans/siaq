@@ -31,37 +31,141 @@
 <body>
   {{ content | safe }}
   <script>
-    const bar = document.querySelector(".topbar");
-    const announcer = document.getElementById("fix-status");
-    let heroInView = true;
+    const toggle = document.getElementById("switch");
+    const tip = document.getElementById("tip");
+    const toasts = document.getElementById("toasts");
+    const sections = [...document.querySelectorAll("[data-section]")];
+    const units = document.querySelectorAll("[data-section] :is(h1, h2, h3, p, ul, a, [data-fix]):not(#handoff)");
+    const text = {{ ar.demo | dump | safe }};
+    const isBroken = () => root.classList.contains("is-broken");
+    let current, tipTimer;
 
-    function setBroken(broken, focusTarget) {
-      const apply = () => {
-        root.dir = broken ? "ltr" : "rtl";
-        root.classList.toggle("is-broken", broken);
-        root.classList.toggle("is-fixed", !broken);
-        focusTarget.focus();
-      };
+    for (const el of units) el.classList.add("unit");
+
+    function transition(update) {
       if (document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        document.startViewTransition(apply);
-      } else {
-        apply();
+        return document.startViewTransition(update).updateCallbackDone;
       }
+      update();
     }
 
-    document.getElementById("fix").addEventListener("click", () => {
-      try { localStorage.setItem("siaq-arabic", "fixed"); } catch {}
-      setBroken(false, document.querySelector(heroInView ? "#hero-join" : "#join .btn"));
-      announcer.textContent = {{ ar.demo.fixed | dump | safe }};
+    function toast(message, done) {
+      const el = document.createElement("div");
+      el.className = done ? "alert alert-success" : "alert alert-info";
+      el.textContent = message;
+      toasts.append(el);
+      setTimeout(() => el.remove(), done ? 6000 : 4000);
+    }
+
+    function showTip(message, x, y) {
+      tip.firstElementChild.textContent = message;
+      tip.style.left = `${Math.min(Math.max(x, 80), innerWidth - 80) + scrollX}px`;
+      tip.style.top = `${y + scrollY}px`;
+      tip.hidden = false;
+    }
+
+    function flash(el) {
+      const box = el.getBoundingClientRect();
+      el.classList.add("just-fixed");
+      setTimeout(() => el.classList.remove("just-fixed"), 1000);
+      showTip(text.tip, box.left + box.width / 2, Math.max(box.top, 0));
+      clearTimeout(tipTimer);
+      tipTimer = setTimeout(() => (tip.hidden = true), 1500);
+    }
+
+    function tipFor(el) {
+      if (el.classList.contains("repaired")) return text.tip;
+      return el.matches("[data-section]") ? text.tipSection : text.tipClick;
+    }
+
+    function highlight(el) {
+      if (el === current) return;
+      current?.classList.remove("hl");
+      current = el;
+      el?.classList.add("hl");
+      if (!el) tip.hidden = true;
+    }
+
+    function setFixed(fixed) {
+      highlight(null);
+      transition(() => {
+        root.dir = fixed ? "rtl" : "ltr";
+        root.classList.toggle("is-broken", !fixed);
+        root.classList.toggle("is-fixed", fixed);
+        for (const el of document.querySelectorAll(".repaired")) {
+          el.classList.remove("repaired", "just-fixed");
+          el.removeAttribute("dir");
+        }
+      });
+      toggle.checked = fixed;
+      try {
+        if (fixed) localStorage.setItem("siaq-arabic", "fixed");
+        else localStorage.removeItem("siaq-arabic");
+      } catch {}
+      if (fixed) toast(text.allDone, true);
+    }
+
+    const isDone = (section) =>
+      section.classList.contains("repaired") && !section.querySelector(".unit:not(.repaired)");
+
+    // Elements and their section are fixed separately, each with its own dir="rtl", so the demo never moves anything unasked.
+    async function repair(el) {
+      const apply = () => {
+        el.dir = "rtl";
+        el.classList.add("repaired");
+      };
+      if (el.matches("[data-section]")) await transition(apply);
+      else apply();
+      const section = el.closest("[data-section]");
+      if (!isDone(section)) return;
+      const left = sections.filter((s) => !isDone(s)).length;
+      if (left) toast(text.sectionDone.replace("{n}", left));
+      else setFixed(true);
+    }
+
+    document.addEventListener("pointerover", (e) => {
+      if (e.pointerType !== "mouse") return;
+      highlight(isBroken() ? e.target.closest(".unit, [data-section]") : null);
     });
-    document.getElementById("break").addEventListener("click", () => {
-      announcer.textContent = "";
-      setBroken(true, document.getElementById("fix"));
+    document.addEventListener("pointermove", (e) => {
+      if (current) showTip(tipFor(current), e.clientX, e.clientY - 12);
+    });
+    document.documentElement.addEventListener("pointerleave", () => highlight(null));
+
+    document.addEventListener("click", (e) => {
+      const el = isBroken() && e.target.closest(".unit, [data-section]");
+      if (!el || el.classList.contains("repaired")) return;
+      e.preventDefault();
+      repair(el);
+      if (el === current) showTip(text.tip, e.clientX, e.clientY - 12);
+      else flash(el);
     });
 
+    if (matchMedia("(hover: none)").matches) {
+      let queued = false;
+      addEventListener("scroll", () => {
+        if (queued || !isBroken()) return;
+        queued = true;
+        requestAnimationFrame(() => {
+          queued = false;
+          for (const el of units) {
+            const box = el.getBoundingClientRect();
+            if (el.classList.contains("repaired") || box.top < 0 || box.bottom > innerHeight) continue;
+            repair(el);
+            flash(el);
+          }
+          for (const section of sections) {
+            if (!section.matches(".repaired") && !section.querySelector(".unit:not(.repaired)")) repair(section);
+          }
+        });
+      }, { passive: true });
+    }
+
+    toggle.checked = !isBroken();
+    toggle.addEventListener("change", () => setFixed(toggle.checked));
+
     new IntersectionObserver(([hero]) => {
-      heroInView = hero.isIntersecting;
-      bar.classList.toggle("is-shown", !heroInView);
+      document.querySelector(".topbar").classList.toggle("past-hero", !hero.isIntersecting);
     }).observe(document.getElementById("hero"));
   </script>
 </body>

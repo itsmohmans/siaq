@@ -4,41 +4,48 @@ layout: base.njk
 
 {% set link = "inline-flex min-h-11 items-center text-small text-muted underline hover:text-primary" %}
 {% set button = "btn btn-primary h-control w-full px-8 text-body hover:[--btn-bg:var(--color-accent-hover)] md:w-auto" %}
-<button id="fix" type="button" dir="rtl" class="btn btn-primary fixed bottom-6 inset-e-6 z-20 hidden h-control px-8 font-sans text-body hover:[--btn-bg:var(--color-accent-hover)] in-[.is-broken]:inline-flex">{{ ar.demo.fix }}</button>
-<header class="topbar sticky top-0 z-10 bg-base-100">
+<header dir="rtl" class="topbar sticky top-0 z-10 bg-base-100 font-sans">
   <div class="wrapper pt-8">
-    <div class="flex items-center justify-between border-b border-base-300 pb-4">
-      <a class="text-h3 text-muted" href="#">{{ ar.logo }}</a>
-      <a class="{{ link }}" href="#join">{{ ar.topbar.join }}</a>
+    <div class="flex items-center justify-between gap-4 border-b border-base-300 pb-4">
+      <a class="topbar-logo text-h3 text-muted" href="#">{{ ar.logo }}</a>
+      <div class="flex items-center gap-6">
+        <label class="tooltip tooltip-bottom hidden cursor-pointer before:inset-s-0 before:inset-e-auto before:max-w-72 before:[--tt-trans:0] items-center gap-2 text-small in-[.js]:flex" data-tip="{{ ar.demo.switchTip }}">
+          <input dir="ltr" id="switch" type="checkbox" role="switch" class="toggle toggle-primary" aria-describedby="switch-tip">
+          {{ ar.demo.switch }}
+        </label>
+        <span id="switch-tip" hidden>{{ ar.demo.switchTip }}</span>
+        <a class="{{ link }}" href="#join">{{ ar.topbar.join }}</a>
+      </div>
     </div>
   </div>
 </header>
 <main>
   <section
     id="hero"
+    data-section
     class="wrapper grid justify-items-center gap-x-gutter gap-y-6 pt-12 pb-section text-center md:grid-cols-12">
-    <div class="flex h-[1.4em] w-[3em] items-center justify-center text-logo md:col-span-full">{{ ar.logo }}</div>
+    <div data-fix class="flex h-[1.4em] w-[3em] items-center justify-center text-logo md:col-span-full">{{ ar.logo }}</div>
     <h1 class="text-h1 md:col-span-10 md:col-start-2">{{ ar.hero.title }}</h1>
     <p class="text-lead text-balance text-muted md:col-span-6 md:col-start-4">{{ ar.hero.intro }}</p>
     <div class="relative w-full pt-2 text-center md:col-span-full">
       <a id="hero-join" class="{{ button }}" href="{{ site.signal }}" target="_blank" rel="noopener noreferrer">{{ ar.hero.cta }}</a>
-      <p class="invisible absolute inset-x-0 top-full mt-3 text-small text-muted in-[.is-fixed]:visible">{{ ar.demo.handoff }}</p>
+      <p id="handoff" class="invisible absolute inset-x-0 top-full mt-3 text-small text-muted in-[.is-fixed]:visible">{{ ar.demo.handoff }}</p>
     </div>
   </section>
   <div class="wrapper">
     <hr class="border-base-300"></div>
-    <section class="wrapper grid gap-x-gutter gap-y-block py-section md:grid-cols-12">
+    <section data-section class="wrapper grid gap-x-gutter gap-y-block py-section md:grid-cols-12">
       <h2 class="text-h2 md:col-span-7">{{ ar.problem.title }}</h2>
       {% for row in ar.problem.rows %}
         <div class="col-span-full grid gap-y-6 md:grid-cols-subgrid md:items-center">
           <p class="text-statement {{ 'md:col-span-6 md:col-start-7 md:row-start-1' if loop.first else 'md:col-span-6 md:col-start-1'
             }}">{{ row.statement }}</p>
-          <div class="grid aspect-4/3 place-items-center rounded-box border border-dashed border-base-300 bg-base-200 text-small
+          <div data-fix class="grid aspect-4/3 place-items-center rounded-box border border-dashed border-base-300 bg-base-200 text-small
             text-muted {{ 'md:col-span-5 md:col-start-1 md:row-start-1' if loop.first else 'md:col-span-5 md:col-start-8' }}">{{ row.illustration }}</div>
         </div>
       {% endfor %}
     </section>
-    <section class="wrapper grid gap-x-gutter gap-y-block pb-section md:grid-cols-12">
+    <section data-section class="wrapper grid gap-x-gutter gap-y-block pb-section md:grid-cols-12">
       <h2 class="text-h2 md:col-span-7">{{ ar.tracks.title }}</h2>
       <div class="relative col-span-full grid md:grid-cols-subgrid">
         {% for track in ar.tracks.items %}
@@ -64,35 +71,36 @@ layout: base.njk
         {% endfor %}
       </div>
     </section>
-    <section id="join" class="bg-base-200">
+    <section id="join" data-section class="bg-base-200">
       <div class="wrapper grid gap-x-gutter gap-y-6 py-section md:grid-cols-12">
         <h2 class="text-h2 md:col-span-7">{{ ar.join.title }}</h2>
         <p class="text-lead md:col-span-8">{{ ar.join.body }}</p>
         <div class="pt-6 text-center md:col-span-full">
           <a class="{{ button }}" href="{{ site.signal }}" target="_blank" rel="noopener noreferrer">
-            <span class="in-[.is-broken]:sr-only">{{ ar.join.cta }}</span>
-            <span class="hidden in-[.is-broken]:inline" aria-hidden="true">{{ ar.join.ctaBroken }}</span>
+            <span class="proper">{{ ar.join.cta }}</span>
+            <span class="literal" aria-hidden="true">{{ ar.join.ctaBroken }}</span>
           </a>
         </div>
       </div>
     </section>
   </main>
-  <footer class="bg-base-200">
-    <div class="wrapper pb-8 in-[.is-broken]:pb-28">
+  <footer dir="rtl" class="bg-base-200 font-sans">
+    <div class="wrapper pb-8">
       <div class="flex flex-col items-start border-t border-base-300 pt-4 md:flex-row md:items-center md:justify-between">
         <p class="text-small text-muted">{{ ar.footer.origin }}</p>
         <div class="flex gap-8">
           <a class="{{ link }}" href="mailto:{{ site.email }}">{{ ar.footer.email }}</a>
           <a class="{{ link }}" target="_blank" rel="noopener noreferrer" href="{{ site.signal }}">{{ ar.footer.signal }}</a>
-          <button id="break" type="button" class="hidden min-h-11 cursor-pointer items-center text-small text-muted underline hover:text-primary in-[.js:not(.is-broken)]:inline-flex">{{ ar.demo.break }}</button>
           {% if site.repo %}
             <a class="{{ link }}" target="_blank" rel="noopener noreferrer" href="{{ site.repo }}">
-              <span class="in-[.is-broken]:sr-only">{{ ar.footer.repo }}</span>
-              <span class="hidden in-[.is-broken]:inline" aria-hidden="true">{{ ar.footer.repoBroken }}</span>
+              {{ ar.footer.repo }}
             </a>
           {% endif %}
         </div>
       </div>
     </div>
   </footer>
-  <p id="fix-status" class="sr-only" aria-live="polite"></p>
+  <div id="tip" dir="rtl" class="tooltip tooltip-open pointer-events-none absolute z-30 font-sans" aria-hidden="true" hidden>
+    <span class="tooltip-content">{{ ar.demo.tip }}</span>
+  </div>
+  <div id="toasts" dir="rtl" class="toast toast-start z-30 font-sans" aria-live="polite"></div>
