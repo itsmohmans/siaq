@@ -37,7 +37,9 @@
     const sections = [...document.querySelectorAll("[data-section]")];
     const units = document.querySelectorAll("[data-section] :is(h1, h2, h3, p, ul, a, [data-fix]):not(#handoff)");
     const text = {{ ar.demo | dump | safe }};
+    const hint = document.getElementById("hint");
     const isBroken = () => root.classList.contains("is-broken");
+    const touch = matchMedia("(hover: none)").matches;
     let current, tipTimer;
 
     for (const el of units) el.classList.add("unit");
@@ -88,6 +90,7 @@
 
     function setFixed(fixed) {
       highlight(null);
+      hint.hidden = true;
       transition(() => {
         root.dir = fixed ? "rtl" : "ltr";
         root.classList.toggle("is-broken", !fixed);
@@ -141,24 +144,9 @@
       else flash(el);
     });
 
-    if (matchMedia("(hover: none)").matches) {
-      let queued = false;
-      addEventListener("scroll", () => {
-        if (queued || !isBroken()) return;
-        queued = true;
-        requestAnimationFrame(() => {
-          queued = false;
-          for (const el of units) {
-            const box = el.getBoundingClientRect();
-            if (el.classList.contains("repaired") || box.top < 0 || box.bottom > innerHeight) continue;
-            repair(el);
-            flash(el);
-          }
-          for (const section of sections) {
-            if (!section.matches(".repaired") && !section.querySelector(".unit:not(.repaired)")) repair(section);
-          }
-        });
-      }, { passive: true });
+    if (touch && isBroken()) {
+      hint.hidden = false;
+      setTimeout(() => (hint.hidden = true), 6000);
     }
 
     toggle.checked = !isBroken();
