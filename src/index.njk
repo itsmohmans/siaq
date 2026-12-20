@@ -9,11 +9,18 @@ layout: base.njk
     <div class="relative flex items-center justify-between gap-4 border-b border-base-300 pb-4">
       <a class="topbar-logo text-h3 text-muted" href="#">{{ ar.logo }}</a>
       <div class="flex items-center gap-6">
-        <label class="tooltip tooltip-bottom static hidden cursor-pointer before:inset-s-auto before:inset-e-0 before:max-w-[min(18rem,100%)] before:[--tt-trans:0] after:hidden items-center gap-2 text-small in-[.js]:flex" data-tip="{{ ar.demo.switchTip }}">
-          <input dir="ltr" id="switch" type="checkbox" role="switch" class="toggle toggle-primary" aria-describedby="switch-tip">
-          {{ ar.demo.switch }}
-        </label>
-        <span id="switch-tip" hidden>{{ ar.demo.switchTip }}</span>
+        <div
+          role="radiogroup"
+          aria-labelledby="mode-label"
+          aria-describedby="mode-tip"
+          class="tooltip tooltip-bottom static hidden items-center gap-2 text-small after:hidden in-[.js]:flex">
+          <span id="mode-tip" class="tooltip-content inset-s-auto inset-e-0 max-w-[min(18rem,100%)] [--tt-trans:0]" aria-hidden="true">{{ ar.demo.modeTip }}</span>
+          <span id="mode-label">{{ ar.demo.mode }}</span>
+          <div class="join">
+            <input class="join-item btn btn-sm font-normal" type="radio" name="mode" value="broken" aria-label="{{ ar.demo.modeBroken }}">
+            <input class="join-item btn btn-sm font-normal" type="radio" name="mode" value="fixed" aria-label="{{ ar.demo.modeFixed }}">
+          </div>
+        </div>
         <a class="{{ link }}" href="#join">{{ ar.topbar.join }}</a>
       </div>
     </div>

@@ -31,7 +31,7 @@
 <body>
   {{ content | safe }}
   <script>
-    const toggle = document.getElementById("switch");
+    const modes = document.querySelectorAll("[name=mode]");
     const tip = document.getElementById("tip");
     const changes = document.getElementById("changes");
     const changeLog = new WeakMap();
@@ -135,7 +135,7 @@
           el.removeAttribute("dir");
         }
       });
-      toggle.checked = fixed;
+      modes[fixed ? 1 : 0].checked = true;
       try {
         if (fixed) localStorage.setItem("siaq-arabic", "fixed");
         else localStorage.removeItem("siaq-arabic");
@@ -193,8 +193,8 @@
       setTimeout(() => (hint.hidden = true), 6000);
     }
 
-    toggle.checked = !isBroken();
-    toggle.addEventListener("change", () => setFixed(toggle.checked));
+    modes[isBroken() ? 0 : 1].checked = true;
+    for (const mode of modes) mode.addEventListener("change", () => setFixed(mode.value === "fixed"));
 
     // The hero wordmark slides and shrinks onto the header logo as the page scrolls, then hands over to it.
     const bar = document.querySelector(".topbar");
