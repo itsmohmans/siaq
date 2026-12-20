@@ -43,7 +43,7 @@
     const hint = document.getElementById("hint");
     const isBroken = () => root.classList.contains("is-broken");
     const touch = matchMedia("(hover: none)").matches;
-    let current, pointer, tipTimer;
+    let current, pointer, tipTimer, lastPointer;
 
     for (const el of units) el.classList.add("unit");
 
@@ -105,7 +105,7 @@
       el.classList.add("just-fixed");
       setTimeout(() => el.classList.remove("just-fixed"), 1000);
       showTip(text.tip, x, y);
-      if (changeLog.has(el)) showChanges(el, x, y + 8);
+      if (changeLog.has(el) && !touch && lastPointer !== "touch") showChanges(el, x, y + 8);
       clearTimeout(tipTimer);
       tipTimer = setTimeout(hideTips, 2500);
     }
@@ -171,6 +171,7 @@
       else setFixed(true);
     }
 
+    document.addEventListener("pointerdown", (e) => (lastPointer = e.pointerType), true);
     document.addEventListener("pointerover", (e) => {
       if (e.pointerType !== "mouse") return;
       highlight(isBroken() ? e.target.closest(".unit, [data-section]") : null);
