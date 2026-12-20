@@ -33,6 +33,9 @@
   <script>
     const toggle = document.getElementById("switch");
     const tip = document.getElementById("tip");
+    const changes = document.getElementById("changes");
+    const changeLog = new WeakMap();
+    const watched = ["text-align", "justify-items", "justify-self", "font-family"];
     const toasts = document.getElementById("toasts");
     const sections = [...document.querySelectorAll("[data-section]")];
     const units = document.querySelectorAll("[data-section] :is(h1, h2, h3, p, ul, a, [data-fix]):not(#handoff)");
@@ -40,7 +43,7 @@
     const hint = document.getElementById("hint");
     const isBroken = () => root.classList.contains("is-broken");
     const touch = matchMedia("(hover: none)").matches;
-    let current, tipTimer;
+    let current, pointer, tipTimer;
 
     for (const el of units) el.classList.add("unit");
 
@@ -66,13 +69,45 @@
       tip.hidden = false;
     }
 
+    function showChanges(el, x, y) {
+      if (changes.owner !== el) {
+        changes.owner = el;
+        changes.replaceChildren(...changeLog.get(el).map(([kind, before, after]) => {
+          const line = document.createElement("div");
+          const font = kind === "copy" ? " font-sans" : "";
+          const label = Object.assign(document.createElement("span"), { className: "text-muted", textContent: `[${kind}]` });
+          const del = Object.assign(document.createElement("del"), { dir: "auto", className: "text-muted" + font, textContent: before });
+          const ins = Object.assign(document.createElement("ins"), { dir: "auto", className: "no-underline" + font, textContent: after });
+          line.append(label, " ", del, " ", ins);
+          return line;
+        }));
+      }
+      changes.hidden = false;
+      const half = changes.offsetWidth / 2;
+      changes.style.left = `${Math.min(Math.max(x, half + 8), innerWidth - half - 8) - half + scrollX}px`;
+      changes.style.top = `${y + scrollY}px`;
+    }
+
+    function hideTips() {
+      tip.hidden = changes.hidden = true;
+    }
+
+    function showTips() {
+      if (!current || !pointer) return;
+      showTip(tipFor(current), pointer.x, pointer.y - 12);
+      if (current.classList.contains("repaired")) showChanges(current, pointer.x, pointer.y + 20);
+      else changes.hidden = true;
+    }
+
     function flash(el) {
       const box = el.getBoundingClientRect();
+      const x = box.left + box.width / 2, y = Math.max(box.top, 40);
       el.classList.add("just-fixed");
       setTimeout(() => el.classList.remove("just-fixed"), 1000);
-      showTip(text.tip, box.left + box.width / 2, Math.max(box.top, 0));
+      showTip(text.tip, x, y);
+      if (changeLog.has(el)) showChanges(el, x, y + 8);
       clearTimeout(tipTimer);
-      tipTimer = setTimeout(() => (tip.hidden = true), 1500);
+      tipTimer = setTimeout(hideTips, 2500);
     }
 
     function tipFor(el) {
@@ -85,7 +120,7 @@
       current?.classList.remove("hl");
       current = el;
       el?.classList.add("hl");
-      if (!el) tip.hidden = true;
+      if (!el) hideTips();
     }
 
     function setFixed(fixed) {
@@ -113,12 +148,22 @@
 
     // Elements and their section are fixed separately, each with its own dir="rtl", so the demo never moves anything unasked.
     async function repair(el) {
+      const style = getComputedStyle(el);
+      const before = watched.map((name) => style.getPropertyValue(name));
       const apply = () => {
         el.dir = "rtl";
         el.classList.add("repaired");
       };
       if (el.matches("[data-section]")) await transition(apply);
       else apply();
+      const log = [["html", 'dir="ltr"', 'dir="rtl"']];
+      watched.forEach((name, i) => {
+        const after = style.getPropertyValue(name);
+        if (after !== before[i]) log.push(["css", `${name}: ${before[i].split(",")[0]};`, `${name}: ${after.split(",")[0]};`]);
+      });
+      const literal = el.querySelector(".literal");
+      if (literal) log.push(["copy", literal.textContent.trim(), el.querySelector(".proper").textContent.trim()]);
+      changeLog.set(el, log);
       const section = el.closest("[data-section]");
       if (!isDone(section)) return;
       const left = sections.filter((s) => !isDone(s)).length;
@@ -131,7 +176,8 @@
       highlight(isBroken() ? e.target.closest(".unit, [data-section]") : null);
     });
     document.addEventListener("pointermove", (e) => {
-      if (current) showTip(tipFor(current), e.clientX, e.clientY - 12);
+      pointer = { x: e.clientX, y: e.clientY };
+      showTips();
     });
     document.documentElement.addEventListener("pointerleave", () => highlight(null));
 
@@ -139,9 +185,7 @@
       const el = isBroken() && e.target.closest(".unit, [data-section]");
       if (!el || el.classList.contains("repaired")) return;
       e.preventDefault();
-      repair(el);
-      if (el === current) showTip(text.tip, e.clientX, e.clientY - 12);
-      else flash(el);
+      repair(el).then(() => (el === current ? showTips() : flash(el)));
     });
 
     if (touch && isBroken()) {

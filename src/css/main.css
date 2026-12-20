@@ -102,7 +102,7 @@
 }
 .is-broken .unit:not(.repaired) {
   direction: ltr;
-  text-align: start;
+  text-align: left;
 }
 .is-broken .unit.repaired {
   font-family: var(--font-sans);
