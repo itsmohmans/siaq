@@ -110,7 +110,7 @@ layout: base.njk
       </div>
     </section>
   </main>
-  <footer dir="rtl" class="[--color-muted:var(--color-success-content)] bg-success font-sans text-success-content">
+  <footer dir="rtl" class="on-dark">
     <div class="wrapper py-4">
       <div class="flex flex-col items-start md:flex-row md:items-center md:justify-between">
         <p class="text-small">{{ ar.footer.origin }}</p>
@@ -125,6 +125,7 @@ layout: base.njk
         </div>
       </div>
     </div>
+    <div class="h-40 bg-[url(../img/pattern-grid.svg)] bg-size-[5rem] bg-top" aria-hidden="true"></div>
   </footer>
   <div id="tip" dir="rtl" class="tooltip tooltip-secondary tooltip-open pointer-events-none absolute z-30 font-sans" aria-hidden="true" hidden>
     <span class="tooltip-content">{{ ar.demo.tip }}</span>
