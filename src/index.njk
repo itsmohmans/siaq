@@ -2,8 +2,8 @@
 layout: base.njk
 ---
 
-{% set link = "inline-flex min-h-11 items-center text-small text-muted underline hover:text-primary" %}
-{% set button = "btn btn-primary h-control w-full px-8 text-body hover:[--btn-bg:var(--color-accent-hover)] md:w-auto" %}
+{% set link = "inline-flex min-h-11 items-center text-small text-muted underline hover:decoration-2" %}
+{% set button = "btn btn-accent h-control w-full px-8 text-body hover:[--btn-bg:var(--color-accent-hover)] md:w-auto" %}
 <header dir="rtl" class="topbar sticky top-0 z-10 bg-base-100 font-sans">
   <div class="wrapper pt-8">
     <div class="relative flex items-center justify-between gap-4 border-b border-base-300 pb-4">
@@ -13,7 +13,7 @@ layout: base.njk
           role="radiogroup"
           aria-labelledby="mode-label"
           aria-describedby="mode-tip"
-          class="tooltip tooltip-bottom static hidden items-center gap-2 text-small after:hidden in-[.js]:flex">
+          class="tooltip tooltip-secondary tooltip-bottom static hidden items-center gap-2 text-small after:hidden in-[.js]:flex">
           <span id="mode-tip" class="tooltip-content inset-s-auto inset-e-0 max-w-[min(18rem,100%)] [--tt-trans:0]" aria-hidden="true">{{ ar.demo.modeTip }}</span>
           <span id="mode-label">{{ ar.demo.mode }}</span>
           <div class="join">
@@ -31,7 +31,7 @@ layout: base.njk
     id="hero"
     data-section
     class="wrapper grid justify-items-center gap-x-gutter gap-y-6 pt-12 pb-section text-center md:grid-cols-12">
-    <div id="hero-logo" data-fix class="relative flex h-[1.4em] w-[3em] items-center justify-center text-logo md:col-span-full">{{ ar.logo }}</div>
+    <div id="hero-logo" data-fix class="relative flex h-[1.4em] w-[3em] items-center justify-center text-logo text-primary md:col-span-full">{{ ar.logo }}</div>
     <h1 class="text-h1 md:col-span-10 md:col-start-2">{{ ar.hero.title }}</h1>
     <p class="text-lead text-balance text-muted md:col-span-6 md:col-start-4">{{ ar.hero.intro }}</p>
     <div class="relative w-full pt-2 text-center md:col-span-full">
@@ -79,10 +79,10 @@ layout: base.njk
             <span
               aria-hidden="true"
               class="relative z-1 my-[calc((var(--spacing-gutter)-3rem)/2)] grid size-12 place-items-center justify-self-center
-                rounded-full bg-base-100 text-[1.75rem] leading-none font-medium text-primary md:absolute md:inset-0 md:m-auto">
+                rounded-full bg-secondary text-[1.75rem] leading-none font-medium text-secondary-content md:absolute md:inset-0 md:m-auto">
             +</span>
           {% endif %}
-          <div class="flex flex-col gap-2 rounded-box bg-accent-soft text-primary-content p-card md:col-span-6">
+          <div class="flex flex-col gap-2 on-dark rounded-box p-card md:col-span-6">
             <h3 class="text-h3">{{ track.title }}</h3>
             {% if track.list %}
               <ul class="list-disc ps-6">
@@ -97,7 +97,7 @@ layout: base.njk
         {% endfor %}
       </div>
     </section>
-    <section id="join" data-section class="bg-base-200">
+    <section id="join" data-section class="on-dark">
       <div class="wrapper grid gap-x-gutter gap-y-6 py-section md:grid-cols-12">
         <h2 class="text-h2 md:col-span-7">{{ ar.join.title }}</h2>
         <p class="text-lead md:col-span-8">{{ ar.join.body }}</p>
@@ -110,10 +110,10 @@ layout: base.njk
       </div>
     </section>
   </main>
-  <footer dir="rtl" class="bg-base-200 font-sans">
-    <div class="wrapper pb-8">
-      <div class="flex flex-col items-start border-t border-base-300 pt-4 md:flex-row md:items-center md:justify-between">
-        <p class="text-small text-muted">{{ ar.footer.origin }}</p>
+  <footer dir="rtl" class="[--color-muted:var(--color-success-content)] bg-success font-sans text-success-content">
+    <div class="wrapper py-4">
+      <div class="flex flex-col items-start md:flex-row md:items-center md:justify-between">
+        <p class="text-small">{{ ar.footer.origin }}</p>
         <div class="flex gap-8">
           <a class="{{ link }}" href="mailto:{{ site.email }}">{{ ar.footer.email }}</a>
           <a class="{{ link }}" target="_blank" rel="noopener noreferrer" href="{{ site.signal }}">{{ ar.footer.signal }}</a>
@@ -126,11 +126,11 @@ layout: base.njk
       </div>
     </div>
   </footer>
-  <div id="tip" dir="rtl" class="tooltip tooltip-open pointer-events-none absolute z-30 font-sans" aria-hidden="true" hidden>
+  <div id="tip" dir="rtl" class="tooltip tooltip-secondary tooltip-open pointer-events-none absolute z-30 font-sans" aria-hidden="true" hidden>
     <span class="tooltip-content">{{ ar.demo.tip }}</span>
   </div>
   <div id="changes" dir="ltr" class="pointer-events-none absolute z-30 max-w-[calc(100vw-1rem)] rounded-field border border-base-300 bg-base-200 px-2 py-1 font-mono text-xs leading-5" aria-hidden="true" hidden></div>
   <div id="toasts" dir="rtl" class="toast toast-start z-30 font-sans" aria-live="polite"></div>
   <div id="hint" dir="rtl" class="toast toast-top inset-x-4 z-30 w-auto items-center font-sans [--toast-x:0]" hidden>
-    <div class="alert border-neutral bg-neutral text-neutral-content" role="status">{{ ar.demo.hint }}</div>
+    <div class="alert border-secondary bg-secondary text-secondary-content" role="status">{{ ar.demo.hint }}</div>
   </div>
