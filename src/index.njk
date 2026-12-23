@@ -6,22 +6,22 @@ layout: base.njk
 {% set button = "btn btn-accent h-control w-full px-8 text-body hover:[--btn-bg:var(--color-accent-hover)] md:w-auto" %}
 <header dir="rtl" class="topbar sticky top-0 z-10 bg-base-100 font-sans">
   <div class="wrapper pt-8">
-    <div class="relative flex items-center justify-between gap-4 border-b border-base-300 pb-4">
-      <a class="topbar-logo text-h3 text-muted" href="#">{{ ar.logo }}</a>
-      <div class="flex items-center gap-6">
+    <div class="relative flex items-center justify-between gap-3 border-b border-base-300 pb-4">
+      <a class="topbar-logo w-30 shrink-0 text-primary" href="#">{% include "logo.svg" %}</a>
+      <div class="flex items-center gap-4 md:gap-6">
         <div
           role="radiogroup"
           aria-labelledby="mode-label"
           aria-describedby="mode-tip"
           class="tooltip tooltip-secondary tooltip-bottom static hidden items-center gap-2 text-small after:hidden in-[.js]:flex">
           <span id="mode-tip" class="tooltip-content inset-s-auto inset-e-0 max-w-[min(18rem,100%)] [--tt-trans:0]" aria-hidden="true">{{ ar.demo.modeTip }}</span>
-          <span id="mode-label">{{ ar.demo.mode }}</span>
+          <span id="mode-label" class="max-[24rem]:sr-only">{{ ar.demo.mode }}</span>
           <div class="join">
             <input class="join-item btn btn-sm font-normal" type="radio" name="mode" value="broken" aria-label="{{ ar.demo.modeBroken }}">
             <input class="join-item btn btn-sm font-normal" type="radio" name="mode" value="fixed" aria-label="{{ ar.demo.modeFixed }}">
           </div>
         </div>
-        <a class="{{ link }}" href="#join">{{ ar.topbar.join }}</a>
+        <a class="{{ link }} max-[22rem]:hidden" href="#join">{{ ar.topbar.join }}</a>
       </div>
     </div>
   </div>
@@ -31,7 +31,7 @@ layout: base.njk
     id="hero"
     data-section
     class="wrapper grid justify-items-center gap-x-gutter gap-y-6 pt-12 pb-section text-center md:grid-cols-12">
-    <div id="hero-logo" data-fix class="relative flex h-[1.4em] w-[3em] items-center justify-center text-logo text-primary md:col-span-full">{{ ar.logo }}</div>
+    <div id="hero-logo" data-fix class="relative w-logo font-sans text-primary md:col-span-full">{% include "logo.svg" %}</div>
     <h1 class="text-h1 md:col-span-10 md:col-start-2">{{ ar.hero.title }}</h1>
     <p class="text-lead text-balance text-muted md:col-span-6 md:col-start-4">{{ ar.hero.intro }}</p>
     <div class="relative w-full pt-2 text-center md:col-span-full">

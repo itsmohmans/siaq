@@ -38,9 +38,6 @@
 
   --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
 
-  --text-logo: clamp(3rem, 5.625vw, 4.5rem);
-  --text-logo--line-height: 1.4;
-  --text-logo--font-weight: 700;
   --text-h1: clamp(1.75rem, 3.75vw, 3rem);
   --text-h1--line-height: 1.4;
   --text-h1--font-weight: 600;
@@ -66,6 +63,7 @@
   --spacing-gutter: clamp(1rem, 1.875vw, 1.5rem);
   --spacing-page: clamp(1.5rem, 6.25vw, 5rem);
   --spacing-control: 3.5rem;
+  --spacing-logo: clamp(10rem, 18.75vw, 15rem);
   --container-content: 70rem;
 
   --breakpoint-*: initial;
