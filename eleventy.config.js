@@ -1,5 +1,6 @@
 export default function (eleventyConfig) {
-  eleventyConfig.addPassthroughCopy("src/og.png");
+  eleventyConfig.addPassthroughCopy("src/{og,apple-touch-icon}.png");
+  eleventyConfig.addPassthroughCopy("src/favicon.svg");
   eleventyConfig.addPassthroughCopy("src/img");
   eleventyConfig.addPassthroughCopy({
     "node_modules/@fontsource/ibm-plex-sans-arabic/files/*-{arabic,latin}-{400,500,700}-normal.woff2": "fonts",
