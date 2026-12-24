@@ -61,8 +61,16 @@
       const el = document.createElement("div");
       el.className = done ? "alert alert-success" : "alert alert-info";
       el.textContent = message;
+      if (!done) {
+        const button = Object.assign(document.createElement("button"), { type: "button", className: "btn btn-sm btn-neutral", textContent: text.fixAll });
+        button.addEventListener("click", () => {
+          setFixed(true);
+          modes[1].focus({ preventScroll: true });
+        });
+        el.append(button);
+      }
       toasts.append(el);
-      setTimeout(() => el.remove(), done ? 6000 : 4000);
+      setTimeout(() => el.remove(), done ? 6000 : 8000);
     }
 
     function showTip(message, x, y) {
@@ -143,6 +151,7 @@
         if (fixed) localStorage.setItem("siaq-arabic", "fixed");
         else localStorage.removeItem("siaq-arabic");
       } catch {}
+      toasts.replaceChildren();
       if (fixed) toast(text.allDone, true);
     }
 
