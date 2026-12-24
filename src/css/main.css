@@ -34,7 +34,9 @@
 
 @theme {
   --color-muted: #0B3B3C;
+  --color-primary-hover: #072324;
   --color-accent-hover: #E87557;
+  --color-success-hover: #5bc1ba;
 
   --font-sans: "IBM Plex Sans Arabic", "Noto Sans Arabic", system-ui, sans-serif;
   --font-display: "Alexandria", var(--font-sans);
