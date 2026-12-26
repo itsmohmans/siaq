@@ -1,0 +1,20 @@
+{
+  "name": "siaq",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "_site", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "siaq-survey",
+      "database_id": "aaf6e809-9984-4f41-8aeb-9ad131a10329",
+    },
+  ],
+  "ratelimits": [
+    {
+      "name": "LIMITER",
+      "namespace_id": "1001",
+      "simple": { "limit": 4, "period": 60 },
+    },
+  ],
+}
