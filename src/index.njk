@@ -110,23 +110,7 @@ layout: base.njk
       </div>
     </section>
   </main>
-  <footer dir="rtl" class="on-dark">
-    <div class="wrapper py-4">
-      <div class="flex flex-col items-start md:flex-row md:items-center md:justify-between">
-        <p class="text-small">{{ ar.footer.origin }}</p>
-        <div class="flex gap-8">
-          <a class="{{ link }}" href="mailto:{{ site.email }}">{{ ar.footer.email }}</a>
-          <a class="{{ link }}" target="_blank" rel="noopener noreferrer" href="{{ site.signal }}">{{ ar.footer.signal }}</a>
-          {% if site.repo %}
-            <a class="{{ link }}" target="_blank" rel="noopener noreferrer" href="{{ site.repo }}">
-              {{ ar.footer.repo }}
-            </a>
-          {% endif %}
-        </div>
-      </div>
-    </div>
-    <div class="h-40 bg-[url(../img/pattern-halfdrop.svg)] bg-size-[20rem] bg-top" aria-hidden="true"></div>
-  </footer>
+  {% include "footer.njk" %}
   <div id="tip" dir="rtl" class="tooltip tooltip-secondary tooltip-open pointer-events-none absolute z-30 font-sans" aria-hidden="true" hidden>
     <span class="tooltip-content">{{ ar.demo.tip }}</span>
   </div>
