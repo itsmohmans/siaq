@@ -1,24 +1,27 @@
+{% set meta = { title: ar[copy].title + " | " + ar.logo, description: ar[copy].intro } if copy else ar.meta %}
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ ar.meta.title }}</title>
-  <meta name="description" content="{{ ar.meta.description }}">
+  <title>{{ meta.title }}</title>
+  <meta name="description" content="{{ meta.description }}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="{{ site.url }}/">
-  <meta property="og:title" content="{{ ar.meta.title }}">
-  <meta property="og:description" content="{{ ar.meta.description }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:title" content="{{ meta.title }}">
+  <meta property="og:description" content="{{ meta.description }}">
   <meta property="og:image" content="{{ site.url }}/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="{{ ar.meta.locale }}">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="apple-touch-icon.png">
-  <link rel="preload" href="fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/alexandria-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/main.css">
+  {% if noindex %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/alexandria-arabic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/main.css">
+  {% if demo %}
   <script>
     // broken arabic demo: switch to ltr before first paint, unless already fixed or arriving on a deep link
     const root = document.documentElement;
@@ -30,9 +33,11 @@
       root.classList.add("is-broken");
     }
   </script>
+  {% endif %}
 </head>
 <body>
   {{ content | safe }}
+  {% if demo %}
   <script>
     const modes = document.querySelectorAll("[name=mode]");
     const tip = document.getElementById("tip");
@@ -285,5 +290,6 @@
       mark();
     }
   </script>
+  {% endif %}
 </body>
 </html>

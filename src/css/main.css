@@ -95,6 +95,7 @@
 @layer base {
   body {
     @apply bg-base-100 text-body text-base-content;
+    @apply flex flex-col min-h-screen;
   }
   h1, h2, h3 {
     font-family: var(--font-display);

@@ -1,0 +1,58 @@
+---
+layout: base.njk
+copy: survey
+---
+
+{% from "classes.njk" import button %}
+{% set survey = ar.survey %}
+{% include "survey-header.njk" %}
+<main class="wrapper py-section">
+  <form method="post" action="/api/survey" class="mx-auto grid max-w-160 gap-10">
+    <div class="grid gap-4">
+      <h1 class="text-h1">{{ survey.title }}</h1>
+      <p class="text-lead text-muted">{{ survey.intro }}</p>
+      <p id="empty" class="alert alert-info hidden font-semibold target:grid" role="alert">{{ survey.empty }}</p>
+      <p id="error" class="alert alert-info hidden font-semibold target:grid" role="alert">{{ survey.error }}</p>
+    </div>
+    <fieldset class="grid gap-3">
+      <legend class="mb-3 font-bold">{{ survey.ways.label }}</legend>
+      {% for value, label in survey.ways.options %}
+        <label class="flex min-h-11 cursor-pointer items-center gap-3 rounded-field border border-base-300 px-4 py-2
+            has-checked:border-primary has-checked:bg-base-200">
+          <input class="checkbox rounded-sm border-muted checkbox-primary" type="checkbox" name="ways" value="{{ value }}">
+            {{ label }}
+          </label>
+        {% endfor %}
+      </fieldset>
+      {% for name in ["experience", "suggestions"] %}
+        <div class="grid gap-2">
+          <label class="font-bold" for="{{ name }}">{{ survey[name].label }}</label>
+          <p id="{{ name }}-help" class="text-small text-muted">{{ survey[name].help }}</p>
+          <textarea class="textarea w-full border-muted text-body [unicode-bidi:plaintext]" id="{{ name }}" name="{{ name }}" aria-describedby="{{ name }}-help" rows="4" maxlength="2000"></textarea>
+        </div>
+      {% endfor %}
+      <div class="grid gap-2">
+        <label class="font-bold" for="email">{{ survey.email.label }}</label>
+        <p id="email-help" class="text-small text-muted">{{ survey.email.help }}</p>
+        <input
+          class="input h-control w-full border-muted text-body"
+          id="email"
+          name="email"
+          type="email"
+          dir="ltr"
+          autocomplete="email"
+          aria-describedby="email-help"
+          maxlength="254"></div>
+        <div class="hidden">
+          <input name="website" tabindex="-1" autocomplete="off" aria-hidden="true"></div>
+          <div class="grid gap-4">
+            <p class="text-small text-muted">{{ survey.privacy }}
+              <a class="underline" href="mailto:{{ site.email }}">
+                <bdi>{{ site.email }}</bdi>
+              </a>
+            </p>
+            <button class="{{ button }} justify-self-start">{{ survey.submit }}</button>
+          </div>
+        </form>
+      </main>
+      {% include "footer.njk" %}

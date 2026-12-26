@@ -1,0 +1,18 @@
+---
+layout: base.njk
+copy: thanks
+permalink: /survey/thanks/
+noindex: true
+---
+
+{% from "classes.njk" import button, buttonSecondary %}
+{% include "survey-header.njk" %}
+<main class="wrapper grid justify-items-center gap-6 py-section text-center">
+  <h1 class="text-h1">{{ ar.thanks.title }}</h1>
+  <p class="max-w-160 text-lead text-balance text-muted">{{ ar.thanks.intro }}</p>
+  <div class="relative flex w-full flex-col justify-center gap-4 pt-2 md:col-span-full md:flex-row">
+    <a class="{{ button }}" href="{{ site.signal }}" target="_blank" rel="noopener noreferrer">{{ ar.community }}</a>
+    <a class="{{ buttonSecondary }} border-base-100 hover:[border:color-mix(in_oklab,var(--color-muted)_10%,transparent)]" href="/">{{ ar.thanks.back }}</a>
+  </div>
+</main>
+{% include "footer.njk" %}
